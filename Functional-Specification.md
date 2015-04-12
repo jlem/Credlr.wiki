@@ -1,6 +1,6 @@
 # In One Sentence:
 
-Credlr is a service which allows a person to request confidential credentials (such as server passwords or SSH keys) from another person, which the requestee can then send securely rather than through other unsecured channels, like email.
+Credlr is a service which allows a person to request confidential information (such as server passwords or SSH keys) from another person, which the requestee can then send securely rather than through other unsecured channels, like email.
 
 # Scenarios
 
