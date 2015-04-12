@@ -52,6 +52,7 @@ Form to specify
 ##### Upon successful form completion
 * Send email to email address for confirmation
 * Display thank you message and prompt user to check email
+* Use Gravatar
 
 ##### Upon unsuccessful form completion
 * Reload form with any valid entries intact
@@ -122,3 +123,54 @@ Form that specifies:
 
 ##### Upon unsuccessful form completion
 * Reload page with errors
+
+
+## Contacts
+
+### 1. Users should be able to add new contacts to their contact list
+
+Form that specifies:
+
+* Email (required, valid email, exists)
+
+##### Upon successful form completion
+* If user exists on Credler, send confirmation email saying someone would like to add you as contact
+* If user does not exist, send confirmation email inviting user to sign up for Credler and auto-accept invitation if they do
+
+##### Upon unsuccessful form completion
+* Reload page with errors
+
+##### Upon email confirmation
+* Both users are added as mutual contacts
+* User who clicked on email link is taken to confirmation window showing their newly added contact and a button to "Begin Transfer" and "remove"
+* User who initially sent contact invitation is sent an email saying that the other person accepted.
+
+### 2. Users should be able to see and search for all of their contacts in one list
+
+* Show list of contacts by Gravatar and Name
+* Show remove button next to name
+* Show "Begin Transfer" button next to name
+* Name is also link to Begin Transfer.
+
+Optional form that specifies:
+
+* Search
+
+##### Upon searching
+* Filter list of users as you type
+
+
+### 3. Users should be able to remove contacts
+
+Clicking "remove button" should break the connection on both sides (neither user sees the other anymore)
+
+* After clicking "remove", show "undo?" button in its place.
+* Show a confirmation popdown that says "Connection removed. Undo?" with a link to undo the action
+
+
+### 4. Users should be able to undo a contact removal
+
+Clicking "undo?" button should re-establish the connection
+
+* After clicking "undo?", show "remove" button again.
+* Show a confirmation popdown that says "Ok, you're still connected"
