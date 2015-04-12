@@ -8,6 +8,8 @@ Credlr is a service which allows a person to request confidential information (s
 
 Jim needs access to the administration section of a client's website to make some modifications to their settings & configuration, but Jim doesn't have the username or password. Jim requests a username and password from his client, who then sends them via email. Should Jim's or his client's email ever be compromised, those credentials are now exposed. Jim's client needs a secure and *non-peristent* way of transferring the username and password.
 
+[See: Scenario 1 User Flow](User-Flows)
+
 
 ## Scenario 2:
 
@@ -31,17 +33,92 @@ Security Manager Bob needs his employees to be able to share credentials the way
 6. Is still relatively easy to use so that users don't have to bend over backwards just to share a simple password or public SSH key. However, the service should favor security over convenience.
 
 
-# Unknowns / Concerns 
-
-Must provide a way for a requestee to verify the requester's identity. Should a malicious user gain access to someone's account, they could send requests on behalf of that user, potentially tricking the requestee into giving up sensitive credentials.
-
-**Possible Solution**
-
-To prevent unsolicited requests from compromised accounts, it should be necessary for the user who will ultimately send the sensitive credentials to be the one who initiates the transaction in the first place, and ideally through a secondary channel that the attacker must also have compromised.
-
-[See: Scenario 1 User Flow](User-Flows)
-
-
 # Terminology
 [See: Terminology](Terminology)
 
+
+# Use Cases
+
+## Accounts
+
+#### 1. Users should be able to register new accounts
+
+Form to specify 
+
+* Name (required)
+* Email (required, valid email, unique)
+* Password (required, min length 8)
+
+##### Upon successful form completion
+* Send email to email address for confirmation
+* Display thank you message and prompt user to check email
+
+##### Upon unsuccessful form completion
+* Reload form with any valid entries intact
+* Show errors as placeholder text, highlight invalid fields
+
+##### Email activation
+* Show confirmation page that account is active
+* Account cannot be used until it is activated
+
+#### 2. Users should be able to log in with their account
+
+Log in using email and password
+
+Form to specify 
+
+* Email (required)
+* Password (required)
+* Forgot password link
+
+##### Upon successful form completion
+* Redirect user to where ever they attempted to go before being authenticated
+
+##### Upon unsuccessful form completion
+* Reload page with generic "username/email combination invalid" error
+* After 3 unsuccessful attempts, display a CAPTCHA.
+* After 10 unsuccessful attempts, lock account for 1 hour and dispatch email to user
+
+#### 3. Users should be able to request a password reset
+
+Form to specify 
+
+* Email (required, valid email, exists)
+
+##### Upon successful form completion
+* Show confirmation message informing the user to expect an email with a link to reset their password
+* Email should contain the IP address that initiated the request. Message should contain wording telling a user what to do if they didn't request the password reset.
+
+##### Upon unsuccessful form completion
+* Reload page with errors
+
+
+#### 4. Users should be able to reset their password after requesting a reset
+
+User to open link in email to show a form that specifies:
+
+* Email (required, valid email, exists)
+* New Password (required, min length 10)
+* Confirm Password (required, min length 10, matches password)
+
+##### Upon successful form completion
+* Automatically log the user in and show message saying their password has been updated.
+* Note: this process should trigger the save password prompt in the browser. If it turns out it doesn't, then redirect user to log in to make them log in manually.
+
+##### Upon unsuccessful form completion
+* Reload page with errors
+
+
+#### 4. Users should be able to change their password while already logged in
+
+Form that specifies:
+
+* Current Password (required, valid)
+* New Password (required, min length 10)
+* Confirm Password (required, min length 10, matches password)
+
+##### Upon successful form completion
+* Show confirmation window indicated the password has been changed
+
+##### Upon unsuccessful form completion
+* Reload page with errors
