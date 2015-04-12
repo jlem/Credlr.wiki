@@ -41,7 +41,7 @@ Security Manager Bob needs his employees to be able to share credentials the way
 
 ## Accounts
 
-#### 1. Users should be able to register new accounts
+### 1. Users should be able to register new accounts
 
 Form to specify 
 
@@ -61,7 +61,7 @@ Form to specify
 * Show confirmation page that account is active
 * Account cannot be used until it is activated
 
-#### 2. Users should be able to log in with their account
+### 2. Users should be able to log in with their account
 
 Log in using email and password
 
@@ -79,7 +79,7 @@ Form to specify
 * After 3 unsuccessful attempts, display a CAPTCHA.
 * After 10 unsuccessful attempts, lock account for 1 hour and dispatch email to user
 
-#### 3. Users should be able to request a password reset
+### 3. Users should be able to request a password reset
 
 Form to specify 
 
@@ -93,7 +93,7 @@ Form to specify
 * Reload page with errors
 
 
-#### 4. Users should be able to reset their password after requesting a reset
+### 4. Users should be able to reset their password
 
 User to open link in email to show a form that specifies:
 
@@ -109,7 +109,7 @@ User to open link in email to show a form that specifies:
 * Reload page with errors
 
 
-#### 4. Users should be able to change their password while already logged in
+### 5. Users should be able to change their password
 
 Form that specifies:
 
