@@ -51,5 +51,5 @@ Potential flow:
 
 
 # Terminology
-[See Terminology][Terminology]
+[See: Terminology](Terminology)
 
