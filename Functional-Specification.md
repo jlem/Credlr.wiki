@@ -33,7 +33,21 @@ Security Manager Bob needs his employees to be able to share credentials the way
 
 # Unknowns / Concerns 
 
-1. Must provide a way for a requestee to verify the requester's identity. Should a malicious user gain access to someone's account, they could send requests on behalf of that user, potentially tricking the requestee into giving up sensitive credentials.
+Must provide a way for a requestee to verify the requester's identity. Should a malicious user gain access to someone's account, they could send requests on behalf of that user, potentially tricking the requestee into giving up sensitive credentials.
+
+**Possible Solution**
+
+To prevent unsolicited requests from compromised accounts, it should be necessary for the user who will ultimately send the sensitive credentials to be the one who initiates the transaction in the first place, and ideally through a secondary channel that the attacker must also have compromised.
+
+Potential flow:
+
+1. Sender will initialize the process by creating a Transfer, which is a unique URL (Transfer Token) sent to the requester's email. Users cannot change / edit their emails, so there is no way for an attacker to change the destination email for Transfers.
+
+2. Requester clicks link via email, which takes them to their browser, where the private / public key will be automatically generated, and a Transfer Envelope is sent to the sender. The Transfer Envelope is the combination of unique URL, and requester's public key (served from the server, to the browser for encryption). Requester's private key is then saved in local storage.
+
+3. Sender puts their sensitive data in the Transfer Envelope where it gets encrypted via the browser, and sends it back via email to the requester as another unique URL that references the original Transfer token. The public key is destroyed.
+
+4. Requester opens link, which then uses the original Transfer token to look up the private key from local storage, and decrypts the message. Upon successful decryption, the private key is destroyed, and all traces of the Transfer are removed from the server.
 
 
 # Functions
