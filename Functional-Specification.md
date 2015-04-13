@@ -39,6 +39,8 @@ Security Manager Bob needs his employees to be able to share credentials the way
 
 # Use Cases
 
+* [Accounts](#accounts)
+
 ## Accounts
 
 ### 1. Users should be able to register new accounts
