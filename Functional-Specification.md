@@ -40,7 +40,17 @@ Security Manager Bob needs his employees to be able to share credentials the way
 # Use Cases
 
 * [Accounts](#accounts)
-    1. [Users should be able to register new accounts](#1-users-should-be-able-to-register-new-accounts)
+    * [Users should be able to register new accounts](#1-users-should-be-able-to-register-new-accounts)
+    * [Users should be able to log in with their account](#2-users-should-be-able-to-log-in-with-their-account)
+    * [Users should be able to request a password reset](#3-users-should-be-able-to-request-a-password-reset)
+    * [Users should be able to reset their password](#4-users-should-be-able-to-reset-their-password)
+    * [Users should be able to change their password](#5-users-should-be-able-to-change-their-password)
+
+* [Contacts](#contacts)
+    * [Users should be able to add new contacts to their contact list](#1-users-should-be-able-to-add-new-contacts-to-their-contact-list)
+    * [Users should be able to see and search for all of their contacts in one list](#2-users-should-be-able-to-see-and-search-for-all-of-their-contacts-in-one-list)
+    * [Users should be able to remove contacts](#3-users-should-be-able-to-remove-contacts)
+    * [Users should be able to undo a contact removal](#4-users-should-be-able-to-undo-a-contact-removal)
 
 ## Accounts
 
