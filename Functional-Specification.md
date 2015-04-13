@@ -40,7 +40,7 @@ Security Manager Bob needs his employees to be able to share credentials the way
 # Use Cases
 
 * [Accounts](#accounts)
-* 1. [Users should be able to register new accounts](#1-users-should-be-able-to-register-new-accounts)
+    1. [Users should be able to register new accounts](#1-users-should-be-able-to-register-new-accounts)
 
 ## Accounts
 
