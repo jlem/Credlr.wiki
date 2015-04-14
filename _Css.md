@@ -1,3 +1,5 @@
 body {
-   background: #f4f4f4;
+    padding: 0;
+    margin: 0;
+    background: #fff;
 }
